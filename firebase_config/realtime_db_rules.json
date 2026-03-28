@@ -1,0 +1,65 @@
+{
+  "rules": {
+    "users": {
+      "$userId": {
+        ".read": "auth != null && auth.uid === $userId",
+        ".write": "auth != null && auth.uid === $userId",
+        "pin": {
+          ".validate": "newData.isString() && newData.val().length == 64"
+        },
+        "fcmToken": {
+          ".validate": "newData.isString()"
+        },
+        "phone": {
+          ".validate": "newData.isString()"
+        },
+        "isProtected": {
+          ".validate": "newData.isBoolean()"
+        },
+        "customMessage": {
+          ".validate": "newData.isString() && newData.val().length <= 200"
+        },
+        "command": {
+          ".validate": "newData.hasChildren(['type', 'timestamp', 'status'])",
+          "type": {
+            ".validate": "newData.isString() && (newData.val() === 'lock' || newData.val() === 'photo' || newData.val() === 'locate' || newData.val() === 'wipe' || newData.val() === 'message')"
+          },
+          "timestamp": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "status": {
+            ".validate": "newData.isString() && (newData.val() === 'pending' || newData.val() === 'done' || newData.val() === 'failed')"
+          },
+          "message": {
+            ".validate": "newData.isString() && newData.val().length <= 200"
+          }
+        },
+        "location": {
+          ".validate": "newData.hasChildren(['lat', 'lng', 'timestamp'])",
+          "lat": {
+            ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+          },
+          "lng": {
+            ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+          },
+          "timestamp": {
+            ".validate": "newData.isNumber() && newData.val() > 0"
+          },
+          "accuracy": {
+            ".validate": "newData.isNumber()"
+          },
+          "altitude": {
+            ".validate": "newData.isNumber()"
+          }
+        }
+      }
+    },
+    "pin_index": {
+      "$pin": {
+        ".read": true,
+        ".write": "auth != null",
+        ".validate": "newData.isString() || newData.val() === null"
+      }
+    }
+  }
+}

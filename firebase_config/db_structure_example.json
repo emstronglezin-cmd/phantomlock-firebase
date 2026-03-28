@@ -1,0 +1,44 @@
+{
+  "_COMMENT": "Structure exemple de la Realtime Database PhantomLock",
+  "_INSTRUCTIONS": [
+    "Ce fichier est un exemple de la structure des données.",
+    "Ne pas importer directement — c'est uniquement pour référence.",
+    "La vraie DB est gérée automatiquement par l'application Flutter."
+  ],
+
+  "users": {
+    "abc123userId": {
+      "pin": "e3b0c44298fc1c149afb...SHA256_HASH",
+      "fcmToken": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9...",
+      "phone": "+22670000000",
+      "isProtected": true,
+      "customMessage": "Ce téléphone est protégé. Appelez le +226 70 00 00 00",
+      "command": {
+        "type": "lock",
+        "timestamp": 1700000000000,
+        "status": "pending",
+        "message": null
+      },
+      "location": {
+        "lat": 12.3656,
+        "lng": -1.5353,
+        "timestamp": 1700000000000,
+        "accuracy": 15.5,
+        "altitude": 305.0
+      }
+    }
+  },
+
+  "pin_index": {
+    "PH-7742-KX": "abc123userId",
+    "PH-1234-AB": "xyz789userId"
+  },
+
+  "_NOTES": {
+    "pin": "Stocké en SHA-256 pour la sécurité",
+    "pin_index": "Index inversé pour recherche rapide par PIN — les clés sont les PINs en clair, les valeurs sont les userId",
+    "command": "Mis à jour par la Control Screen, exécuté par le background service",
+    "location": "Mis à jour toutes les 30 secondes par le background service",
+    "fcmToken": "Mis à jour automatiquement quand le token FCM se rafraîchit"
+  }
+}

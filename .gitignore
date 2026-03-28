@@ -1,0 +1,25 @@
+# Firebase
+.firebaserc
+.firebase/
+firebase-debug.log
+firestore-debug.log
+database-debug.log
+storage-debug.log
+ui-debug.log
+
+# Secrets
+serviceAccountKey.json
+*.json.key
+*-credentials.json
+
+# Node (si outils Firebase CLI)
+node_modules/
+package-lock.json
+
+# IDE
+.idea/
+.vscode/
+*.log
+
+# macOS
+.DS_Store
